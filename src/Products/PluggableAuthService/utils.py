@@ -17,6 +17,8 @@ import inspect
 import logging
 import os
 from hashlib import sha1
+from urllib.parse import quote as urlquote
+from urllib.parse import unquote as urlunquote
 from urllib.parse import urlparse
 from urllib.parse import urlunparse
 
@@ -190,6 +192,8 @@ def url_local(url):
     prevent open redirect issues.
     """
     if url:
+        if '\\' in url or urlquote('\\') in url:
+            url = urlunquote(url).replace('\\', '/')
         parsed = urlparse(url)
         url = urlunparse(('', '') + parsed[2:])
     return url

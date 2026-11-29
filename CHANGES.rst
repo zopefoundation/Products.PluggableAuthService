@@ -4,6 +4,8 @@ Change Log
 4.4 (unreleased)
 ----------------
 
+- Sanitize ``came_from`` return URLs further by covering UNC paths.
+
 
 4.3 (2026-10-27)
 ----------------

@@ -12,6 +12,7 @@
 #
 ##############################################################################
 import unittest
+from urllib.parse import quote as urlquote
 
 
 class Test_createViewName(unittest.TestCase):
@@ -289,6 +290,15 @@ class Test_utils(unittest.TestCase):
         # Empty paths are unchanged
         for url_input in ('', None):
             self.assertEqual(url_local(url_input), url_input)
+
+        # UNC paths are sanitized and normalized
+        bs_path = r'\path\to\resource'
+        for url_input in (bs_path, urlquote(bs_path)):
+            self.assertEqual(url_local(url_input), '/path/to/resource')
+
+        bs_path = r'\\server\path\to\resource'
+        for url_input in (bs_path, urlquote(bs_path)):
+            self.assertEqual(url_local(url_input), '/path/to/resource')
 
 
 def _createHashedValue(items):
