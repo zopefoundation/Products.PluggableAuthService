@@ -1,7 +1,7 @@
 Change Log
 ==========
 
-4.4 (unreleased)
+4.4 (2026-11-30)
 ----------------
 
 - Sanitize ``came_from`` return URLs further by covering UNC paths.
