@@ -39,6 +39,11 @@ additional-rules = [
 additional-envlist = [
     "py39-ip_range",
     ]
+testenv-deps = [
+    "zc.buildout < 5",
+    "setuptools < 81",
+    "wheel < 0.46",
+    ]
 testenv-additional = [
     "",
     "[testenv:py39-ip_range]",
